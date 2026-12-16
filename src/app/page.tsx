@@ -5,7 +5,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { ShieldIcon, SunIcon, TruckIcon, WhatsAppIcon, ScaleIcon } from "@/components/icons";
 import { products } from "@/data/products";
 import { delivery } from "@/lib/delivery";
-import { site, whatsappLink } from "@/lib/site";
+import { asset, site, whatsappLink } from "@/lib/site";
 
 const promises = [
   {
@@ -74,7 +74,7 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-md md:max-w-none">
             <div className="gold-frame relative overflow-hidden">
               <Image
-                src="/images/photos/maldive-fish-chips-bowl.jpg"
+                src={asset("/images/photos/maldive-fish-chips-bowl.jpg")}
                 alt="MAREX chopped Maldive fish chips in a wooden bowl"
                 width={1376}
                 height={1440}
@@ -86,7 +86,7 @@ export default function Home() {
             </div>
             <div className="absolute -bottom-8 -left-6 hidden rotate-[-4deg] sm:block">
               <Image
-                src="/images/labels/green-opt1-100g.png"
+                src={asset("/images/labels/green-opt1-100g.png")}
                 alt="MAREX 100g pack label"
                 width={1063}
                 height={532}

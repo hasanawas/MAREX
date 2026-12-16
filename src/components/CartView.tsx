@@ -6,6 +6,7 @@ import { cart, MAX_QTY, useCart } from "@/lib/cart";
 import { formatLKR } from "@/data/products";
 import { delivery, deliveryFee } from "@/lib/delivery";
 import { PriceNote } from "./PriceNote";
+import { asset } from "@/lib/site";
 
 export function CartView() {
   const { lines, subtotal } = useCart();
@@ -28,7 +29,7 @@ export function CartView() {
         {lines.map((l) => (
           <li key={`${l.slug}-${l.size}`} className="flex gap-4 p-5">
             <Link href={`/shop/${l.slug}`} className="w-28 shrink-0 bg-forest-900 p-2 sm:w-36">
-              <Image src={l.product.image[l.size]} alt="" width={400} height={220} className="w-full" />
+              <Image src={asset(l.product.image[l.size])} alt="" width={400} height={220} className="w-full" />
             </Link>
             <div className="flex flex-1 flex-col">
               <div className="flex justify-between gap-3">

@@ -38,8 +38,25 @@ SEO: page metadata, Open Graph, `sitemap.xml`, `robots.txt` and Product structur
 
 ## Deploying
 
-Set `NEXT_PUBLIC_SITE_URL` to the live URL (used in SEO metadata). The app works on Vercel,
-Netlify or any Node host.
+### GitHub Pages (test hosting)
+
+`.github/workflows/deploy-pages.yml` builds a static copy of the site and publishes it to
+`https://<owner>.github.io/<repo>/` on every push to `main`. Pull requests only check that it builds.
+
+One-time setup: in the repo go to **Settings → Pages → Build and deployment → Source** and choose
+**GitHub Actions**.
+
+Build the same static site locally:
+
+```bash
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/MAREX NEXT_PUBLIC_SITE_URL=https://hasanawas.github.io npm run build
+# output is in ./out
+```
+
+### Other hosts
+
+On Vercel, Netlify or any Node host, run `npm run build` normally and set `NEXT_PUBLIC_SITE_URL`
+to the live URL (used in SEO metadata).
 
 ## Ideas for later
 
