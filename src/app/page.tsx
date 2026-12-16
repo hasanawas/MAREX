@@ -76,10 +76,10 @@ export default function Home() {
               <Image
                 src="/images/photos/maldive-fish-chips-bowl.jpg"
                 alt="MAREX chopped Maldive fish chips in a wooden bowl"
-                width={688}
-                height={720}
+                width={1376}
+                height={1440}
                 priority
-                className="aspect-[688/720] w-full object-cover"
+                className="aspect-[1376/1440] w-full object-cover"
                 sizes="(min-width: 768px) 520px, 90vw"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-950/45 via-transparent to-transparent" />

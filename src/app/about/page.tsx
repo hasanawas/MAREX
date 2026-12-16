@@ -41,8 +41,8 @@ export default function AboutPage() {
           <Image
             src="/images/photos/maldive-fish-chips-bowl.jpg"
             alt="Chopped Maldive fish chips"
-            width={688}
-            height={720}
+            width={1376}
+            height={1440}
             className="w-full"
             sizes="(min-width: 768px) 540px, 90vw"
           />
