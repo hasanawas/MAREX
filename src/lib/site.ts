@@ -1,0 +1,29 @@
+// Business details shown across the site. Edit here to update everywhere.
+export const site = {
+  name: "MAREX",
+  tagline: "Original Maldive Fish",
+  description:
+    "MAREX Maldive fish from Mawanella, Sri Lanka. Whole and chopped Maldive fish (umbalakada) in 100g, 500g and 1kg packs, delivered island-wide.",
+  phoneDisplay: "077 736 9445",
+  phoneTel: "+94777369445",
+  // WhatsApp number in international format, digits only (used for wa.me links)
+  whatsapp: "94777369445",
+  email: "", // TODO: add a business email when available
+  address: {
+    line1: "75, Aluthnuwara Road",
+    line2: "Athallapitiya, Hingula",
+    city: "Mawanella",
+    country: "Sri Lanka",
+  },
+  regNo: "KG/MW/06354",
+  // Public URL of the site once it is deployed (used for SEO metadata)
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  currency: "LKR",
+} as const;
+
+export const fullAddress = `${site.address.line1}, ${site.address.line2}, ${site.address.city}, ${site.address.country}`;
+
+export function whatsappLink(text?: string) {
+  const base = `https://wa.me/${site.whatsapp}`;
+  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}

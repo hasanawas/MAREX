@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #061c01;
+  --color-forest-900: #0a2a02;
+  --color-forest-800: #0d3603;
+  --color-forest-700: #164a0b;
+  --color-forest-600: #22601a;
+  --color-navy-950: #080c33;
+  --color-navy-900: #0a0d46;
+  --color-navy-800: #101a55;
+  --color-gold-300: #e6cb8c;
+  --color-gold-400: #dbb86a;
+  --color-gold-500: #cfa54e;
+  --color-gold-600: #b48a35;
+  --color-amber-brand: #fcad3b;
+  --color-cream-50: #fbf8f1;
+  --color-cream-100: #f5efe2;
+  --color-cream-200: #ebe2cd;
+  --color-ink: #1d2118;
+
+  --font-display: var(--font-cinzel), "Times New Roman", serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Subtle fish-scale texture, echoing the "Ocean Scale" label */
+.bg-scales {
+  background-image: radial-gradient(
+      circle at 50% 100%,
+      transparent 62%,
+      rgb(207 165 78 / 0.07) 63%,
+      rgb(207 165 78 / 0.07) 67%,
+      transparent 68%
+    );
+  background-size: 28px 16px;
+}
+
+/* Double gold frame, echoing the "Heritage Crest" label */
+.gold-frame {
+  position: relative;
+}
+.gold-frame::before,
+.gold-frame::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgb(207 165 78 / 0.55);
+}
+.gold-frame::before {
+  inset: 10px;
+}
+.gold-frame::after {
+  inset: 15px;
+  border-color: rgb(207 165 78 / 0.3);
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
