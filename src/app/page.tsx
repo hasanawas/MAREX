@@ -16,8 +16,8 @@ export default function Home() {
   return (
     <>
       {/* Landing screen: photo and wording fit in one view */}
-      <section className="relative flex h-[calc(100svh-88px)] min-h-[560px] items-center overflow-hidden">
-        <div className="hero-photo fade-in pointer-events-none absolute inset-0 lg:left-auto lg:w-[62%]">
+      <section className="relative flex h-[calc(100svh-88px)] min-h-[600px] flex-col overflow-hidden lg:flex-row lg:items-center">
+        <div className="hero-photo fade-in pointer-events-none relative -mb-6 h-[calc(100%-370px)] max-h-[58%] w-full shrink-0 lg:absolute lg:inset-y-0 lg:right-0 lg:mb-0 lg:h-auto lg:w-[62%]">
           <Image
             src={asset("/images/photos/maldive-fish-chips-hero.webp")}
             alt="MAREX Maldive fish chips scattered on a white surface"
@@ -27,32 +27,30 @@ export default function Home() {
             className="object-cover object-[65%_50%] lg:object-[0%_50%]"
           />
         </div>
-        {/* On phones the photo sits softly behind the wording */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(244,239,230,.55),rgba(244,239,230,.82)_45%,rgba(244,239,230,.9))] lg:hidden" />
 
         <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
           <div className="max-w-[640px]">
-            <p className="eyebrow rise text-gold-600">Original Maldive Fish · Mawanella</p>
-            <h1 className="rise rise-2 mt-5 font-display text-[clamp(3rem,7.5vh,5.6rem)] font-light leading-[0.95] tracking-[-0.03em] text-navy-900">
+            <p className="eyebrow rise text-gold-600">Original Maldive Fish<span className="hidden sm:inline"> · Mawanella</span></p>
+            <h1 className="rise rise-2 mt-5 font-display text-[clamp(2.5rem,5.6vh,3.2rem)] sm:text-6xl lg:text-[clamp(3rem,7.5vh,5.6rem)] font-light leading-[0.95] tracking-[-0.03em] text-navy-900">
               The real taste of <em className="text-gold-600">Maldive</em> fish.
             </h1>
-            <p className="rise rise-3 mt-[3vh] max-w-md text-[17px] font-light leading-relaxed text-ink/75">
+            <p className="rise rise-3 mt-3 max-w-md text-[15px] sm:text-[17px] lg:mt-[3vh] font-light leading-relaxed text-ink/75">
               Sun-cured skipjack tuna, finely chopped and ready for your kitchen. Our online store opens soon.
             </p>
-            <div className="rise rise-3 mt-[4vh] flex flex-wrap gap-3">
+            <div className="rise rise-3 mt-5 grid gap-2.5 sm:flex sm:flex-wrap sm:gap-3 lg:mt-[4vh]">
               <a
                 href={whatsappLink("Hi MAREX, please let me know when your Maldive fish chips are available.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-navy-900 px-7 py-4 text-xs uppercase tracking-[0.22em] text-gold-200 transition-colors hover:bg-navy-700"
+                className="flex items-center justify-center gap-2 bg-navy-900 px-7 py-4 text-xs uppercase tracking-[0.22em] text-gold-200 transition-colors hover:bg-navy-700"
               >
                 <WhatsAppIcon /> Notify me on WhatsApp
               </a>
-              <Link href="/shop" className="border border-navy-900 px-7 py-4 text-xs uppercase tracking-[0.22em] text-navy-900 transition-colors hover:bg-navy-900/5">
+              <Link href="/shop" className="border border-navy-900 px-7 py-4 text-center text-xs uppercase tracking-[0.22em] text-navy-900 transition-colors hover:bg-navy-900/5">
                 Visit the store
               </Link>
             </div>
-            <dl className="rise rise-3 mt-[5vh] flex max-w-lg gap-6 border-t border-navy-900/15 pt-5 sm:gap-11">
+            <dl className="rise rise-3 mt-[5vh] hidden max-w-lg gap-6 border-t border-navy-900/15 pt-5 sm:gap-11 lg:flex">
               {facts.map((f) => (
                 <div key={f.t}>
                   <dt className="whitespace-nowrap font-display text-base text-navy-900 sm:text-[22px]">{f.t}</dt>
