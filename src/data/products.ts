@@ -55,9 +55,11 @@ export const products: Product[] = [
 ];
 
 // Future products. Replace a slot with real details (and move it into `products`) at launch.
+// The store is not open yet: these slots show on the home and shop pages.
 export const comingSoon = [
-  { id: "soon-1", name: "New product", note: "Launching soon" },
-  { id: "soon-2", name: "New product", note: "Launching soon" },
+  { id: "soon-1", name: "Maldive Fish Chips", note: "Available soon" },
+  { id: "soon-2", name: "New product", note: "Available soon" },
+  { id: "soon-3", name: "New product", note: "Available soon" },
 ];
 
 // Nutrition per 100g, as printed on the MAREX pack.

@@ -18,8 +18,8 @@ export function MarexMark({ className = "", title }: { className?: string; title
 export function Logo({ className = "", markClass = "h-7 w-8", wordClass = "text-xl" }: { className?: string; markClass?: string; wordClass?: string }) {
   return (
     <span className={`flex items-center gap-3 ${className}`}>
-      <MarexMark className={`text-gold-500 ${markClass}`} />
-      <span className={`font-display font-semibold tracking-[0.4em] text-gold-200 ${wordClass}`}>MAREX</span>
+      <MarexMark className={`text-gold-600 ${markClass}`} />
+      <span className={`font-logo font-semibold tracking-[0.45em] text-navy-900 ${wordClass}`}>MAREX</span>
     </span>
   );
 }

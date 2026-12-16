@@ -52,10 +52,10 @@ export function CheckoutForm() {
 
   if (lines.length === 0) {
     return (
-      <div className="rounded-2xl border border-cream-300 bg-white p-12 text-center">
-        <p className="font-display text-2xl text-navy-900">Your cart is empty.</p>
-        <Link href="/shop" className="mt-6 inline-block rounded-2xl bg-gold-500 px-7 py-3 text-sm font-semibold text-navy-950">
-          Browse products
+      <div className="border border-gold-600/35 bg-ivory p-12 text-center">
+        <p className="font-display text-2xl text-navy-900">Your basket is empty.</p>
+        <Link href="/shop" className="mt-6 inline-block bg-navy-900 px-7 py-4 text-xs uppercase tracking-[0.22em] text-gold-200 hover:bg-navy-700">
+          Visit the store
         </Link>
       </div>
     );

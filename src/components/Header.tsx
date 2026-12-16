@@ -8,7 +8,7 @@ import { Logo } from "./MarexMark";
 import { BagIcon, CloseIcon, MenuIcon } from "./icons";
 
 const nav = [
-  { href: "/shop", label: "Shop" },
+  { href: "/shop", label: "Store" },
   { href: "/about", label: "Story" },
   { href: "/wholesale", label: "Wholesale" },
   { href: "/contact", label: "Contact" },
@@ -20,10 +20,10 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold-500/20 bg-navy-900/95 text-cream-100 backdrop-blur">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
+    <header className="sticky top-0 z-40 bg-ivory/90 text-navy-900 backdrop-blur">
+      <div className="mx-auto flex h-[88px] max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link href="/" onClick={() => setOpen(false)} aria-label="MAREX home">
-          <Logo />
+          <Logo markClass="h-8 w-9" wordClass="text-2xl" />
         </Link>
 
         <nav className="hidden items-center gap-9 md:flex" aria-label="Main">
@@ -33,8 +33,8 @@ export function Header() {
               <Link
                 key={n.href}
                 href={n.href}
-                className={`border-b pb-0.5 text-sm tracking-wide transition-colors hover:text-gold-200 ${
-                  active ? "border-gold-500 text-gold-200" : "border-transparent text-mist"
+                className={`border-b pb-0.5 text-[13px] uppercase tracking-[0.14em] transition-colors hover:text-gold-600 ${
+                  active ? "border-gold-600 text-navy-900" : "border-transparent text-ink/75"
                 }`}
               >
                 {n.label}
@@ -47,17 +47,17 @@ export function Header() {
           <Link
             href="/cart"
             onClick={() => setOpen(false)}
-            className="relative flex items-center gap-2 rounded-full border border-gold-500/40 px-4 py-2 text-sm text-gold-200 hover:bg-white/5"
-            aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
+            className="relative flex items-center gap-2 rounded-full border border-navy-900 px-4 py-2.5 text-xs uppercase tracking-[0.18em] text-navy-900 hover:bg-navy-900/5"
+            aria-label={`Basket, ${count} item${count === 1 ? "" : "s"}`}
           >
             <BagIcon />
-            <span className="hidden sm:inline">Cart</span>
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-[11px] font-semibold text-navy-900">
+            <span className="hidden sm:inline">Basket</span>
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-navy-900 px-1 text-[11px] font-medium tracking-normal text-gold-200">
               {count}
             </span>
           </Link>
           <button
-            className="rounded-full p-2 hover:bg-white/5 md:hidden"
+            className="rounded-full p-2 hover:bg-navy-900/5 md:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
@@ -68,9 +68,9 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-gold-500/20 px-5 pb-4 md:hidden" aria-label="Mobile">
+        <nav className="border-t border-navy-900/10 px-5 pb-4 md:hidden" aria-label="Mobile">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-white/5 py-3.5 text-base text-cream-100/90">
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-navy-900/5 py-3.5 text-base text-navy-900">
               {n.label}
             </Link>
           ))}

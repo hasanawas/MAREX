@@ -37,7 +37,7 @@ export default function AboutPage() {
             </Link>
           </p>
         </div>
-        <div className="navy-stage self-start overflow-hidden">
+        <div className="self-start overflow-hidden">
           <Image
             src={asset("/images/photos/maldive-fish-chips-bowl.jpg")}
             alt="Chopped Maldive fish chips"
