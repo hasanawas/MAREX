@@ -3,7 +3,7 @@ export const site = {
   name: "MAREX",
   tagline: "Original Maldive Fish",
   description:
-    "MAREX Maldive fish from Mawanella, Sri Lanka. Whole and chopped Maldive fish (umbalakada) in 100g, 500g and 1kg packs, delivered island-wide.",
+    "MAREX Maldive fish chips from Mawanella, Sri Lanka. Sun-cured skipjack tuna, finely chopped, in 100g, 500g and 1kg packs, delivered island-wide.",
   phoneDisplay: "077 736 9445",
   phoneTel: "+94777369445",
   // WhatsApp number in international format, digits only (used for wa.me links)

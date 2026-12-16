@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest-950: #061c01;
-  --color-forest-900: #0a2a02;
-  --color-forest-800: #0d3603;
-  --color-forest-700: #164a0b;
-  --color-forest-600: #22601a;
-  --color-navy-950: #080c33;
-  --color-navy-900: #0a0d46;
-  --color-navy-800: #101a55;
-  --color-gold-300: #e6cb8c;
+  --color-navy-950: #060924;
+  --color-navy-900: #080c33;
+  --color-navy-800: #0a0d46;
+  --color-navy-700: #101a55;
+  --color-navy-600: #18237a;
+  --color-mist: #aeb2d4;
+  --color-gold-200: #f1d89c;
+  --color-gold-300: #e6c77f;
   --color-gold-400: #dbb86a;
   --color-gold-500: #cfa54e;
-  --color-gold-600: #b48a35;
-  --color-amber-brand: #fcad3b;
-  --color-cream-50: #fbf8f1;
-  --color-cream-100: #f5efe2;
-  --color-cream-200: #ebe2cd;
-  --color-ink: #1d2118;
+  --color-gold-700: #9a7a33;
+  --color-forest-900: #072101;
+  --color-forest-800: #0d3603;
+  --color-forest-600: #174d0a;
+  --color-cream-50: #faf7f0;
+  --color-cream-100: #f4eee2;
+  --color-cream-200: #e9e1cf;
+  --color-cream-300: #d8cbab;
+  --color-ink: #151a2e;
 
-  --font-display: var(--font-cinzel), "Times New Roman", serif;
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
 }
 
 html {
@@ -29,45 +30,42 @@ html {
 }
 
 body {
-  background: var(--color-cream-50);
+  background: var(--color-cream-100);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
 
-/* Subtle fish-scale texture, echoing the "Ocean Scale" label */
-.bg-scales {
-  background-image: radial-gradient(
-      circle at 50% 100%,
-      transparent 62%,
-      rgb(207 165 78 / 0.07) 63%,
-      rgb(207 165 78 / 0.07) 67%,
-      transparent 68%
-    );
-  background-size: 28px 16px;
-}
-
-/* Double gold frame, echoing the "Heritage Crest" label */
-.gold-frame {
-  position: relative;
-}
-.gold-frame::before,
-.gold-frame::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  border: 1px solid rgb(207 165 78 / 0.55);
-}
-.gold-frame::before {
-  inset: 10px;
-}
-.gold-frame::after {
-  inset: 15px;
-  border-color: rgb(207 165 78 / 0.3);
-}
-
 .eyebrow {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
+}
+
+/* Deep navy stage with a soft glow behind the logo seal */
+.navy-stage {
+  background: radial-gradient(circle at 50% 42%, #18236a 0, var(--color-navy-900) 62%);
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow,
+  .float {
+    animation: none;
+  }
 }

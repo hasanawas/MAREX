@@ -1,10 +1,13 @@
+import { MarexMark } from "./MarexMark";
+
 export function PageHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
   return (
-    <section className="bg-scales bg-forest-900 text-cream-100">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:py-16">
+    <section className="navy-stage relative overflow-hidden text-cream-100">
+      <MarexMark className="absolute -right-10 top-1/2 w-72 -translate-y-1/2 text-gold-500/10" />
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <p className="eyebrow text-gold-500">{eyebrow}</p>
-        <h1 className="mt-3 font-serif text-4xl font-semibold text-cream-50 sm:text-5xl">{title}</h1>
-        {intro && <p className="mt-4 max-w-2xl text-cream-100/75">{intro}</p>}
+        <h1 className="mt-3 font-display text-5xl font-medium sm:text-6xl">{title}</h1>
+        {intro && <p className="mt-4 max-w-2xl font-light text-mist">{intro}</p>}
       </div>
     </section>
   );

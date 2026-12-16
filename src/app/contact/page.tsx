@@ -25,10 +25,10 @@ export default function ContactPage() {
             key={title}
             href={href}
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="rounded-sm border border-cream-200 bg-white p-8 transition-shadow hover:shadow-lg hover:shadow-forest-900/10"
+            className="rounded-2xl border border-cream-300 bg-white p-8 transition-shadow hover:shadow-lg hover:shadow-navy-900/10"
           >
-            <Icon className="h-6 w-6 text-gold-600" />
-            <h2 className="mt-4 font-serif text-2xl font-semibold text-forest-800">{title}</h2>
+            <Icon className="h-6 w-6 text-gold-700" />
+            <h2 className="mt-4 font-display text-2xl font-semibold text-navy-900">{title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink/70">{value}</p>
           </a>
         ))}
