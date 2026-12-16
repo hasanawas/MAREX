@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Customers } from "@/components/Customers";
 import { MarexMark } from "@/components/MarexMark";
 import { WhatsAppIcon } from "@/components/icons";
 import { SoonGrid } from "@/components/SoonGrid";
@@ -97,6 +98,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <Customers />
     </>
   );
 }

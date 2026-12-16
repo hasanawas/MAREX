@@ -101,3 +101,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .rise, .fade-in { animation: none; }
 }
+
+/* Customer logos: slow, endless scroll */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}

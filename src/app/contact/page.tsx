@@ -14,7 +14,7 @@ export default function ContactPage() {
   const cards = [
     { icon: PhoneIcon, title: "Call us", value: site.phoneDisplay, href: `tel:${site.phoneTel}`, external: false },
     { icon: WhatsAppIcon, title: "WhatsApp", value: "Chat with us", href: whatsappLink("Hi MAREX,"), external: true },
-    { icon: PinIcon, title: "Visit", value: fullAddress, href: mapsUrl, external: true },
+    { icon: PinIcon, title: "Visit", value: site.location, href: mapsUrl, external: true },
   ];
   return (
     <>
