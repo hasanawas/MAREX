@@ -9,6 +9,9 @@ export const site = {
   // WhatsApp number in international format, digits only (used for wa.me links)
   whatsapp: "94777369445",
   email: "", // TODO: add a business email when available
+  // Social pages. Leave empty until the link is known; the footer shows "Link coming soon".
+  facebook: "", // e.g. "https://www.facebook.com/marex"
+  instagram: "", // e.g. "https://www.instagram.com/marex"
   address: {
     line1: "75, Aluthnuwara Road",
     line2: "Athallapitiya, Hingula",
@@ -16,6 +19,7 @@ export const site = {
     country: "Sri Lanka",
   },
   regNo: "KG/MW/06354",
+  location: "Mawanella, Sri Lanka",
   // Origin of the deployed site, without the base path (used for SEO metadata)
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   currency: "LKR",
