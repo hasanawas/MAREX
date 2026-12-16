@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { MarexMark } from "@/components/MarexMark";
 import { WhatsAppIcon } from "@/components/icons";
 import { SoonGrid } from "@/components/SoonGrid";
-import { asset, whatsappLink } from "@/lib/site";
+import { asset, site, whatsappLink } from "@/lib/site";
 
 const facts = [
   { t: "Sun-cured", d: "The island way" },
@@ -13,41 +14,44 @@ const facts = [
 export default function Home() {
   return (
     <>
-      <section className="relative overflow-hidden lg:min-h-[calc(100svh-88px)]">
-        <div className="hero-photo fade-in pointer-events-none relative mx-auto -mt-6 aspect-square w-[115%] max-w-none -translate-x-[6%] lg:absolute lg:-right-[8%] lg:top-0 lg:mt-0 lg:w-[68%] lg:max-w-[1000px] lg:translate-x-0">
+      {/* Landing screen: photo and wording fit in one view */}
+      <section className="relative flex h-[calc(100svh-88px)] min-h-[560px] items-center overflow-hidden">
+        <div className="hero-photo fade-in pointer-events-none absolute inset-0 lg:left-auto lg:w-[62%]">
           <Image
             src={asset("/images/photos/maldive-fish-chips-hero.webp")}
             alt="MAREX Maldive fish chips scattered on a white surface"
             fill
             priority
-            sizes="(min-width: 1024px) 68vw, 115vw"
-            className="object-contain"
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            className="object-cover object-[65%_50%] lg:object-[0%_50%]"
           />
         </div>
+        {/* On phones the photo sits softly behind the wording */}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(244,239,230,.55),rgba(244,239,230,.82)_45%,rgba(244,239,230,.9))] lg:hidden" />
 
-        <div className="relative mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:pb-24 lg:pt-28">
-          <div className="max-w-[660px]">
+        <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div className="max-w-[640px]">
             <p className="eyebrow rise text-gold-600">Original Maldive Fish · Mawanella</p>
-            <h1 className="rise rise-2 mt-5 font-display text-[3.4rem] font-light leading-[0.95] tracking-[-0.03em] text-navy-900 sm:text-7xl lg:text-[5.6rem]">
+            <h1 className="rise rise-2 mt-5 font-display text-[clamp(3rem,7.5vh,5.6rem)] font-light leading-[0.95] tracking-[-0.03em] text-navy-900">
               The real taste of <em className="text-gold-600">Maldive</em> fish.
             </h1>
-            <p className="rise rise-3 mt-7 max-w-md text-[17px] font-light leading-relaxed text-ink/70">
+            <p className="rise rise-3 mt-[3vh] max-w-md text-[17px] font-light leading-relaxed text-ink/75">
               Sun-cured skipjack tuna, finely chopped and ready for your kitchen. Our online store opens soon.
             </p>
-            <div className="rise rise-3 mt-10 flex flex-wrap gap-3">
-              <Link href="/shop" className="bg-navy-900 px-7 py-4 text-xs uppercase tracking-[0.22em] text-gold-200 transition-colors hover:bg-navy-700">
-                Visit the store
-              </Link>
+            <div className="rise rise-3 mt-[4vh] flex flex-wrap gap-3">
               <a
-                href={whatsappLink("Hi MAREX, I'd like to know when your Maldive fish chips are available.")}
+                href={whatsappLink("Hi MAREX, please let me know when your Maldive fish chips are available.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 border border-navy-900 px-7 py-4 text-xs uppercase tracking-[0.22em] text-navy-900 transition-colors hover:bg-navy-900/5"
+                className="flex items-center gap-2 bg-navy-900 px-7 py-4 text-xs uppercase tracking-[0.22em] text-gold-200 transition-colors hover:bg-navy-700"
               >
-                <WhatsAppIcon /> WhatsApp us
+                <WhatsAppIcon /> Notify me on WhatsApp
               </a>
+              <Link href="/shop" className="border border-navy-900 px-7 py-4 text-xs uppercase tracking-[0.22em] text-navy-900 transition-colors hover:bg-navy-900/5">
+                Visit the store
+              </Link>
             </div>
-            <dl className="rise rise-3 mt-14 flex max-w-lg gap-6 border-t border-navy-900/15 pt-6 sm:gap-11">
+            <dl className="rise rise-3 mt-[5vh] flex max-w-lg gap-6 border-t border-navy-900/15 pt-5 sm:gap-11">
               {facts.map((f) => (
                 <div key={f.t}>
                   <dt className="whitespace-nowrap font-display text-base text-navy-900 sm:text-[22px]">{f.t}</dt>
@@ -59,6 +63,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Store */}
       <section className="bg-ivory-200">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3 sm:mb-10">
@@ -66,6 +71,30 @@ export default function Home() {
             <p className="eyebrow text-gold-600">Products available soon</p>
           </div>
           <SoonGrid />
+        </div>
+      </section>
+
+      {/* Story */}
+      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1fr_1.2fr] md:gap-20">
+        <div>
+          <p className="eyebrow text-gold-600">Our story</p>
+          <h2 className="mt-4 font-display text-5xl font-light leading-[1.02] tracking-[-0.02em] text-navy-900 sm:text-6xl">
+            A family craft from <em className="text-gold-600">Mawanella.</em>
+          </h2>
+          <MarexMark className="mt-10 hidden w-16 text-gold-600/50 md:block" />
+        </div>
+        <div className="space-y-5 text-[17px] font-light leading-relaxed text-ink/75 md:pt-10">
+          <p>
+            Maldive fish, umbalakada, has flavoured Sri Lankan kitchens for generations. We are a family business in
+            Athallapitiya, Hingula, and we keep that tradition honest.
+          </p>
+          <p>
+            We select skipjack tuna, cure it the traditional way, then chop and pack it ourselves, so every pack carries the
+            deep, smoky flavour our customers expect. Registered under {site.regNo}.
+          </p>
+          <Link href="/about" className="inline-block border-b border-gold-600 pb-1 text-xs uppercase tracking-[0.22em] text-navy-900">
+            Read our story
+          </Link>
         </div>
       </section>
     </>
