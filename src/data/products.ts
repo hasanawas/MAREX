@@ -11,100 +11,58 @@ export type Variant = {
   sku: string;
   ean?: string;
   inStock: boolean;
+  note: string;
 };
-
-export type Cut = "whole" | "chopped";
 
 export type Product = {
   slug: string;
   name: string;
   sinhala: string;
   tamil: string;
-  cut: Cut;
-  cutLabel: string;
   short: string;
   description: string[];
   bestFor: string[];
   variants: Variant[];
-  // Placeholder imagery: the MAREX pack label for each size.
-  image: Record<PackSize, string>;
-  featured?: boolean;
+  images: { src: string; alt: string; width: number; height: number }[];
 };
 
-const labelImages = (style: string): Record<PackSize, string> => ({
-  "100g": `/images/labels/${style}-100g.png`,
-  "500g": `/images/labels/${style}-500g.png`,
-  "1kg": `/images/labels/${style}-1kg.png`,
-});
+export const photos = {
+  bowl: { src: "/images/photos/maldive-fish-chips-bowl.jpg", alt: "MAREX Maldive fish chips in a wooden bowl", width: 1376, height: 1440 },
+  scoop: { src: "/images/photos/maldive-fish-chips-scoop.jpg", alt: "A steel scoop of MAREX Maldive fish chips", width: 1320, height: 1700 },
+  flatlay: { src: "/images/photos/maldive-fish-chips-flatlay.jpg", alt: "MAREX Maldive fish chips scattered on a white board", width: 1440, height: 1440 },
+};
 
 export const products: Product[] = [
-  {
-    slug: "whole-maldive-fish",
-    name: "Whole Maldive Fish",
-    sinhala: "උම්බලකඩ කෑලි",
-    tamil: "மாசி கருவாடு",
-    cut: "whole",
-    cutLabel: "Whole pieces",
-    short:
-      "Traditional sun-cured tuna loin pieces, rock-hard and full of flavour. Grate or pound fresh for the strongest taste.",
-    description: [
-      "Our whole Maldive fish is skipjack tuna that has been boiled, smoked and sun-dried in the traditional way until it is firm as wood. Kept whole, it holds its aroma for months.",
-      "Grate or pound just what you need for sambols, curries and mallum. Whole pieces are the choice of cooks who want the deepest, freshest umami.",
-    ],
-    bestFor: ["Pol sambol", "Fish curries", "Long storage", "Bulk buyers"],
-    variants: [
-      { size: "100g", price: 750, sku: "MX-WH-100", inStock: true },
-      { size: "500g", price: 3400, sku: "MX-WH-500", inStock: true },
-      { size: "1kg", price: 6500, sku: "MX-WH-1000", inStock: true },
-    ],
-    image: labelImages("green-opt4"),
-  },
   {
     slug: "maldive-fish-chips",
     name: "Maldive Fish Chips",
     sinhala: "උම්බලකඩ කෑලි",
     tamil: "மாசி துண்டுகள்",
-    cut: "chopped",
-    cutLabel: "Chopped chips",
     short:
-      "Our signature cut. Ready-chopped Maldive fish chips, so you can add them straight to the pan. No grating, no pounding.",
+      "Sun-cured skipjack tuna, finely chopped and ready for the pan. No grating, no pounding.",
     description: [
-      "The same premium skipjack tuna, carefully chopped into small chips so it is ready to cook the moment you open the pack.",
-      "Toss into tempered onions, sambols, mallum and curries. Refrigerate after opening to keep the aroma at its best.",
+      "Our Maldive fish is skipjack tuna that is boiled, smoked and dried under the Sri Lankan sun until it is firm as wood, then finely chopped in Mawanella.",
+      "Add a spoonful to tempered onions, pol sambol, seeni sambol, mallum and curries. Refrigerate after opening to keep its smoky aroma at its best.",
     ],
-    bestFor: ["Everyday cooking", "Sambols", "Mallum", "Quick curries"],
+    bestFor: ["Pol sambol", "Seeni sambol", "Mallum", "Fish curries"],
     variants: [
-      { size: "100g", price: 800, sku: "MX-CH-100", ean: "4793004165009", inStock: true },
-      { size: "500g", price: 3650, sku: "MX-CH-500", ean: "4793004165061", inStock: true },
-      { size: "1kg", price: 6950, sku: "MX-CH-1000", ean: "4793004165030", inStock: true },
+      { size: "100g", price: 800, sku: "MX-CH-100", ean: "4793004165009", inStock: true, note: "A week of sambols" },
+      { size: "500g", price: 3650, sku: "MX-CH-500", ean: "4793004165061", inStock: true, note: "The family pack" },
+      { size: "1kg", price: 6950, sku: "MX-CH-1000", ean: "4793004165030", inStock: true, note: "Large homes, shops and caterers" },
     ],
-    image: labelImages("green-opt1"),
-    featured: true,
-  },
-  {
-    slug: "fine-maldive-fish-flakes",
-    name: "Fine Maldive Fish Flakes",
-    sinhala: "සියුම් උම්බලකඩ",
-    tamil: "மாசி தூள்",
-    cut: "chopped",
-    cutLabel: "Fine chopped",
-    short:
-      "Finely chopped for fast, even flavour. Ideal for kiri hodi, seeni sambol and anything that needs Maldive fish to melt in.",
-    description: [
-      "A finer cut of our Maldive fish, chopped small so it blends evenly through gravies and sambols.",
-      "A favourite for kitchens and caterers who need consistent flavour in every spoon.",
-    ],
-    bestFor: ["Seeni sambol", "Kiri hodi", "Gravies", "Catering"],
-    variants: [
-      { size: "100g", price: 820, sku: "MX-FL-100", inStock: true },
-      { size: "500g", price: 3750, sku: "MX-FL-500", inStock: true },
-      { size: "1kg", price: 7150, sku: "MX-FL-1000", inStock: true },
-    ],
-    image: labelImages("blue-opt1"),
+    images: [photos.scoop, photos.bowl, photos.flatlay],
   },
 ];
 
-// Nutrition per 100g, as printed on the MAREX label.
+// Future products. Replace a slot with real details (and move it into `products`) at launch.
+// The store is not open yet: these slots show on the home and shop pages.
+export const comingSoon = [
+  { id: "soon-1", name: "Maldive Fish Chips", note: "Available soon" },
+  { id: "soon-2", name: "New product", note: "Available soon" },
+  { id: "soon-3", name: "New product", note: "Available soon" },
+];
+
+// Nutrition per 100g, as printed on the MAREX pack.
 export const nutrition = [
   { label: "Energy", unit: "kcal", value: "335" },
   { label: "Protein", unit: "g", value: "77.9" },
@@ -113,6 +71,8 @@ export const nutrition = [
   { label: "Salt", unit: "g", value: "0.16" },
   { label: "Sugar", unit: "g", value: "0.00" },
 ];
+
+export const signature = products[0];
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);

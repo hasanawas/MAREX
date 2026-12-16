@@ -1,4 +1,4 @@
-// The MAREX swirl mark, traced from the pack label.
+// The MAREX swirl mark (logo), traced from the brand artwork.
 export function MarexMark({ className = "", title }: { className?: string; title?: string }) {
   return (
     <svg
@@ -14,8 +14,12 @@ export function MarexMark({ className = "", title }: { className?: string; title
   );
 }
 
-export function Wordmark({ className = "" }: { className?: string }) {
+/** Logo lockup: swirl mark + MAREX wordmark. */
+export function Logo({ className = "", markClass = "h-7 w-8", wordClass = "text-xl" }: { className?: string; markClass?: string; wordClass?: string }) {
   return (
-    <span className={`font-display tracking-[0.32em] ${className}`}>MAREX</span>
+    <span className={`flex items-center gap-3 ${className}`}>
+      <MarexMark className={`text-gold-600 ${markClass}`} />
+      <span className={`font-logo font-semibold tracking-[0.45em] text-navy-900 ${wordClass}`}>MAREX</span>
+    </span>
   );
 }

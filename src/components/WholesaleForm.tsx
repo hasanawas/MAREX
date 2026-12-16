@@ -6,7 +6,7 @@ import { whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./icons";
 
 const inputCls =
-  "mt-1.5 w-full rounded-sm border border-cream-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-forest-700 focus:ring-2 focus:ring-forest-700/15";
+  "mt-1.5 w-full rounded-2xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-700/15";
 
 export function WholesaleForm() {
   const [error, setError] = useState("");
@@ -33,7 +33,7 @@ export function WholesaleForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5 rounded-sm border border-cream-200 bg-white p-8 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="grid gap-5 rounded-2xl border border-cream-300 bg-white p-8 sm:grid-cols-2">
       <label className="text-sm font-medium">Business name<input name="business" className={inputCls} /></label>
       <label className="text-sm font-medium">
         Business type
@@ -52,7 +52,7 @@ export function WholesaleForm() {
       <label className="text-sm font-medium">Quantity per month<input name="quantity" placeholder="e.g. 20 kg" className={inputCls} /></label>
       <label className="text-sm font-medium sm:col-span-2">Anything else?<textarea name="notes" rows={3} className={inputCls} /></label>
       {error && <p className="text-sm text-red-700 sm:col-span-2" role="alert">{error}</p>}
-      <button type="submit" className="flex items-center justify-center gap-2 rounded-sm bg-forest-800 px-6 py-3.5 text-sm font-semibold text-cream-50 hover:bg-forest-700 sm:col-span-2">
+      <button type="submit" className="flex items-center justify-center gap-2 rounded-2xl bg-navy-900 px-6 py-3.5 text-sm font-semibold text-gold-200 hover:bg-navy-700 sm:col-span-2">
         <WhatsAppIcon /> Send enquiry on WhatsApp
       </button>
     </form>

@@ -23,7 +23,7 @@ export default function WholesalePage() {
             ["Regular supply", "Weekly or monthly deliveries, planned around your orders."],
           ].map(([t, d]) => (
             <div key={t} className="border-l-2 border-gold-500 pl-5">
-              <h2 className="font-serif text-2xl font-semibold text-forest-800">{t}</h2>
+              <h2 className="font-display text-2xl font-semibold text-navy-900">{t}</h2>
               <p className="mt-1 text-sm leading-relaxed text-ink/70">{d}</p>
             </div>
           ))}

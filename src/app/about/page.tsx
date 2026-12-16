@@ -16,7 +16,7 @@ export default function AboutPage() {
       <div className="mx-auto grid max-w-6xl gap-14 px-5 py-16 md:grid-cols-[1fr_1fr]">
         <div className="space-y-5 leading-relaxed text-ink/80">
           {/* TODO: replace with the family's own story, founding year and people */}
-          <p className="font-serif text-2xl leading-snug text-forest-800">
+          <p className="font-display text-2xl leading-snug text-navy-900">
             Maldive fish, umbalakada, has flavoured Sri Lankan kitchens for generations. At MAREX we keep
             that tradition honest.
           </p>
@@ -26,18 +26,18 @@ export default function AboutPage() {
             smoky flavour our customers expect.
           </p>
           <p>
-            Our Maldive fish is sold whole for those who like to grate it fresh, and ready-chopped for
-            busy kitchens. Every pack is marked with its batch number, manufacture and expiry dates, and
+            Our Maldive fish chips come ready-chopped, so there is no grating or pounding, and more
+            MAREX products are on the way. Every pack is marked with its batch number, manufacture and expiry dates, and
             our registration number {site.regNo}.
           </p>
           <p>
             Today we deliver across Sri Lanka and supply shops, hotels and caterers.{" "}
-            <Link href="/wholesale" className="font-semibold text-forest-800 underline underline-offset-4">
+            <Link href="/wholesale" className="font-semibold text-navy-900 underline underline-offset-4">
               Ask us about wholesale.
             </Link>
           </p>
         </div>
-        <div className="gold-frame self-start overflow-hidden">
+        <div className="self-start overflow-hidden">
           <Image
             src={asset("/images/photos/maldive-fish-chips-bowl.jpg")}
             alt="Chopped Maldive fish chips"
