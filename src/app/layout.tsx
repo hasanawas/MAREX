@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond, Montserrat } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { site } from "@/lib/site";
+import { absoluteUrl, site } from "@/lib/site";
 import "./globals.css";
 
 const cinzel = Cinzel({ variable: "--font-cinzel", subsets: ["latin"], weight: ["400", "600"] });
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "MAREX",
     locale: "en_LK",
     type: "website",
-    images: ["/images/photos/maldive-fish-chips-bowl.jpg"],
+    images: [absoluteUrl("/images/photos/maldive-fish-chips-bowl.jpg")],
   },
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
-import { site } from "@/lib/site";
+import { asset, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our story",
@@ -39,7 +39,7 @@ export default function AboutPage() {
         </div>
         <div className="gold-frame self-start overflow-hidden">
           <Image
-            src="/images/photos/maldive-fish-chips-bowl.jpg"
+            src={asset("/images/photos/maldive-fish-chips-bowl.jpg")}
             alt="Chopped Maldive fish chips"
             width={1376}
             height={1440}

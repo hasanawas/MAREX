@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { cart, MAX_QTY } from "@/lib/cart";
 import { formatLKR, type PackSize, type Product } from "@/data/products";
-import { whatsappLink } from "@/lib/site";
+import { asset, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./icons";
 
 const imgSize: Record<PackSize, [number, number]> = {
@@ -31,7 +31,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
       <div className="bg-scales gold-frame flex min-h-[320px] items-center justify-center bg-forest-900 p-10 sm:p-14">
         <Image
           key={size}
-          src={product.image[size]}
+          src={asset(product.image[size])}
           alt={`${product.name} ${size} pack label`}
           width={w}
           height={h}

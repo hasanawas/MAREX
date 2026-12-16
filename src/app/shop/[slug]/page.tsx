@@ -5,7 +5,7 @@ import { ProductBuyBox } from "@/components/AddToCart";
 import { PriceNote } from "@/components/PriceNote";
 import { ProductCard } from "@/components/ProductCard";
 import { getProduct, nutrition, products } from "@/data/products";
-import { site } from "@/lib/site";
+import { absoluteUrl, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): P
   return {
     title: p.name,
     description: p.short,
-    openGraph: { images: [p.image["1kg"]] },
+    openGraph: { images: [absoluteUrl(p.image["1kg"])] },
   };
 }
 
@@ -34,7 +34,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
     name: `MAREX ${product.name}`,
     brand: { "@type": "Brand", name: "MAREX" },
     description: product.short,
-    image: `${site.url}${product.image["1kg"]}`,
+    image: absoluteUrl(product.image["1kg"]),
     offers: product.variants.map((v) => ({
       "@type": "Offer",
       sku: v.sku,

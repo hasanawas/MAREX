@@ -16,7 +16,7 @@ export const site = {
     country: "Sri Lanka",
   },
   regNo: "KG/MW/06354",
-  // Public URL of the site once it is deployed (used for SEO metadata)
+  // Origin of the deployed site, without the base path (used for SEO metadata)
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   currency: "LKR",
 } as const;
@@ -26,4 +26,15 @@ export const fullAddress = `${site.address.line1}, ${site.address.line2}, ${site
 export function whatsappLink(text?: string) {
   const base = `https://wa.me/${site.whatsapp}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}
+
+// Prefix a file in /public with the base path (needed when hosted under a sub-path,
+// e.g. GitHub Pages at /MAREX). next/link adds it automatically; plain src strings don't.
+export function asset(path: string) {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}
+
+// Absolute URL for a page or file, including the base path.
+export function absoluteUrl(path: string) {
+  return `${site.url}${asset(path)}`;
 }

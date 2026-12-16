@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { asset } from "@/lib/site";
 import { formatLKR, fromPrice, type Product } from "@/data/products";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -10,7 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
     >
       <div className="bg-scales relative flex aspect-[4/3] items-center justify-center bg-forest-900 p-6">
         <Image
-          src={product.image["500g"]}
+          src={asset(product.image["500g"])}
           alt={`${product.name} pack label`}
           width={1482}
           height={910}
